@@ -9,7 +9,7 @@
 
 Search by part number with `scrape_search`. Use `scrape_product` when you have the URLs for the components you want.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-mouser-com-in-2026) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/mouser-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-mouser-com-in-2026) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/mouser-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,68 @@ poetry run python run.py scrape_search '{"query": "QUERY", "max_pages": 1}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_search`
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {"type": ["string", "null"]},
+          "part_number": {"type": ["string", "null"]},
+          "manufacturer_part_number": {"type": ["string", "null"]},
+          "manufacturer": {"type": ["string", "null"]},
+          "description": {"type": ["string", "null"]},
+          "price": {"type": ["string", "null"]},
+          "availability": {"type": ["string", "null"]},
+          "url": {"type": "string"},
+          "datasheet_url": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "scraped_pages": {"type": "integer"},
+    "total_pages": {"type": "integer"},
+    "total_count": {"type": "integer"}
+  }
+}
+```
+
+<details>
+<summary><code>scrape_product</code> · product_id, manufacturer_part_number, manufacturer, description</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "product_id": {"type": ["string", "null"]},
+      "manufacturer_part_number": {"type": ["string", "null"]},
+      "manufacturer": {"type": "string"},
+      "description": {"type": "string"},
+      "price": {"type": ["string", "null"]},
+      "currency": {"type": "string"},
+      "availability": {"type": ["string", "null"]},
+      "stock_quantity": {"type": ["integer", "null"]},
+      "images": {"type": "array", "items": {"type": "string"}},
+      "specifications": {"type": "object"},
+      "datasheet_url": {"type": ["string", "null"]},
+      "url": {"type": "string"}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
